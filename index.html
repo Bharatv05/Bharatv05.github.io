@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bharat V | Data Engineer</title>
+<meta name="description" content="Bharat V is a data engineer who builds Python, SQL and Spark pipelines, and asks awkward questions about the data in them. Projects, work stories and lessons learned.">
+<link rel="canonical" href="https://bharatv05.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Bharat V | Data Engineer">
+<meta property="og:description" content="I ask data awkward questions, then build pipelines that can answer them.">
+<meta property="og:url" content="https://bharatv05.github.io/">
+<meta property="og:image" content="https://bharatv05.github.io/assets/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#fffaf0">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/sora.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="#top">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><use href="#logo"/></svg>
+      Bharat V
+    </a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Main">
+      <a href="#projects">Projects</a>
+      <a href="#work">Work</a>
+      <a href="#curious">Curious about</a>
+      <a href="#skills">Skills</a>
+      <a href="#experience">My path</a>
+      <a href="#contact">Contact</a>
+      <a class="btn btn-small" href="assets/Bharat_V_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero" id="top">
+  <canvas id="network" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="hero-text">
+      <p class="pill">Data Engineer &middot; Open to relocation in India</p>
+      <h1>Hi, I'm Bharat.<br>I ask data <span class="grad">awkward questions</span></h1>
+      <p class="lead">Where did this number come from? Why are there two of this invoice? What happens when the date is nonsense? I build pipelines that can answer, so the people using the data don't have to wonder.</p>
+      <p class="actions">
+        <a class="btn" href="#projects">See what I found out</a>
+        <a class="btn btn-ghost" href="assets/Bharat_V_Resume.pdf" target="_blank" rel="noopener">Just the resume (PDF)</a>
+      </p>
+      <dl class="stats">
+        <div><dt>less manual work for one accounts payable team</dt><dd>85%</dd></div>
+        <div><dt>documents a day read by an audit system I built</dt><dd>1,000+</dd></div>
+        <div><dt>errors I hid in my own data, to see if I can catch them</dt><dd>168</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="head">
+      <h2>Questions I took home</h2>
+      <p>Two projects I started because I wanted to see the answer for myself. The data is made up, and the code is public.</p>
+    </div>
+
+    <article class="project">
+      <header>
+        <div>
+          <p class="status done">Complete</p>
+          <h3>Can you trust a total just because it matches?</h3>
+          <p class="stack">Invoice Lakehouse with RAG Assistant: PySpark, Delta Lake, ChromaDB, Gemini, MCP, pytest, GitHub Actions</p>
+        </div>
+        <a class="btn btn-ghost" href="https://github.com/Bharatv05/invoice-lakehouse-rag" target="_blank" rel="noopener">Code on GitHub</a>
+      </header>
+
+      <ol class="flow" aria-label="Pipeline and row counts">
+        <li><b>Raw CSV</b><span>1,050 messy rows</span></li>
+        <li><b>Bronze</b><span>kept exactly as it came</span></li>
+        <li><b>Silver</b><span>950 good, 50 set aside, 50 repeats dropped</span></li>
+        <li><b>Gold</b><span>3 spend tables</span></li>
+        <li><b>Claude</b><span>ask in plain English</span></li>
+      </ol>
+
+      <dl class="star">
+        <div>
+          <dt>What was going on</dt>
+          <dd>An invoice tells you what you paid. The contract tells you what you agreed to. They usually live in different places, and the invoices arrive with repeats, missing vendors and sums that don't add up.</dd>
+        </div>
+        <div>
+          <dt>What I wanted</dt>
+          <dd>To ask "who do we spend the most with, and how do we leave that contract?" and get one answer I could check.</dd>
+        </div>
+        <div>
+          <dt>What I did</dt>
+          <dd>
+            <ul>
+              <li>Cleaned the invoices in stages. Nothing disappears quietly: each rejected row is kept with the reason it failed.</li>
+              <li>Cut 20 contracts into 100 searchable sections, so every answer can point to its source.</li>
+              <li>Gave Claude read-only access to both. It can look, but it can't touch.</li>
+              <li>Set the whole pipeline to test itself on every push.</li>
+            </ul>
+          </dd>
+        </div>
+        <div class="result">
+          <dt>What happened</dt>
+          <dd>
+            <ul>
+              <li><strong>Every bad row was explained:</strong> 30 had no vendor, and 20 had a wrong total.</li>
+              <li><strong>50 out of 50</strong> on the test I wrote, including 10 questions where the right move was to say no or ask back.</li>
+              <li><strong>One bug got past my totals,</strong> and it's the part I'd most like to tell you about.</li>
+            </ul>
+          </dd>
+        </div>
+      </dl>
+
+      <div class="extras">
+        <figure>
+          <a href="assets/demo.png" target="_blank" rel="noopener"><img src="assets/demo.png" width="1033" height="713" loading="lazy" alt="Claude answering a question with both tools: it names the vendor with the highest spend, then quotes the 30-day notice period from that vendor's contract"></a>
+          <figcaption>One question, two sources: the spend comes from a table and the notice period from a contract.</figcaption>
+        </figure>
+        <div class="lesson">
+          <h4>So, can you trust a matching total?</h4>
+          <p>No. While rewriting a query, I left out one line, <code>PARTITION BY vendor_id</code>. It began comparing one vendor's month with another's. One result said -216,632.89 when the truth was -139,324.74.</p>
+          <p>The number looked perfectly believable, and my total still matched. I fixed the query, then wrote a test that would catch it next time.</p>
+          <p><strong>A matching total tells you nothing got lost. It doesn't tell you that you were right.</strong></p>
+        </div>
+      </div>
+
+      <div class="aside">
+        <h4>And does a better AI model give better answers?</h4>
+        <p>I tested two search models, and they tied at 37 out of 40. What made the difference was much simpler: telling the search which vendor to look at. The right section came first <strong>15%</strong> of the time without that, and <strong>92.5%</strong> with it.</p>
+      </div>
+      <p class="note">To be fair: these are synthetic invoices and short template contracts, on one machine. Real ones would be harder.</p>
+    </article>
+
+    <article class="project">
+      <header>
+        <div>
+          <p class="status wip">In progress</p>
+          <h3>What if I planted the mistakes myself?</h3>
+          <p class="stack">AP Invoice Lakehouse on Microsoft Fabric: Python and Faker so far</p>
+        </div>
+        <a class="btn btn-ghost" href="https://github.com/Bharatv05/fabric-ap-invoice-lakehouse" target="_blank" rel="noopener">Code on GitHub</a>
+      </header>
+
+      <dl class="star">
+        <div>
+          <dt>What's going on</dt>
+          <dd>Before a company pays an invoice, someone checks three things: did we order it, did it arrive, and is the price right? With real data, you never know how many mistakes you missed.</dd>
+        </div>
+        <div>
+          <dt>What I want</dt>
+          <dd>A pipeline on Microsoft Fabric that makes those three checks, and a fair way to prove that it works.</dd>
+        </div>
+        <div>
+          <dt>What I've done so far</dt>
+          <dd>
+            <ul>
+              <li>Written a generator that invents a small company's paperwork, day by day: vendors, orders, deliveries and invoices.</li>
+              <li>Let vendor details change along the way, because real ones do.</li>
+              <li>Hidden errors throughout, and kept the answer key.</li>
+            </ul>
+          </dd>
+        </div>
+        <div class="result">
+          <dt>Where it stands</dt>
+          <dd>
+            <ul>
+              <li><strong>168 data errors</strong> and <strong>78 business surprises</strong> are waiting to be found.</li>
+              <li>They're spread over <strong>6 days</strong> of files and about 1,900 rows.</li>
+              <li>The pipeline that has to find them comes next.</li>
+            </ul>
+          </dd>
+        </div>
+      </dl>
+      <p class="note">Still to build: loading the files, the Bronze, Silver and Gold tables, a warehouse, a Power BI report and live approval events.</p>
+    </article>
+  </div>
+</section>
+
+<section id="work" class="tint">
+  <div class="wrap">
+    <div class="head">
+      <h2>Questions I get paid to answer</h2>
+      <p>Three stories from client work at SMI Techsolutions. The clients and the code stay private, but the problems are too good not to share.</p>
+    </div>
+    <div class="cases">
+
+      <article class="card">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 12h7M9 16h5"/></svg>
+        <h3>What if people only saw the invoices that need them?</h3>
+        <p>A global manufacturer had vendor invoices landing in email for four separate companies in its group. Most were routine, but people still had to handle them.</p>
+        <p>I built a pipeline that picks each one up, asks "have we seen this before?", checks it against the order and the delivery, and posts it to the ERP. People step in only when something doesn't fit.</p>
+        <p class="outcome"><strong>85% less manual work</strong>, at around 200 invoices a day.</p>
+        <p class="stack">Python, Apache Camel, ActiveMQ, Sage, MongoDB, Camunda, Grafana</p>
+      </article>
+
+      <article class="card">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.2 7.8-8 9-4.8-1.2-8-4.5-8-9V6zM8.5 12l2.5 2.5 4.5-5"/></svg>
+        <h3>What if every customer plays by different rules?</h3>
+        <p>One compliance audit can mix ten kinds of document, from wage registers to provident fund records. What counts as correct depends on the customer.</p>
+        <p>I went to the client's site to learn how the audits worked. Then I built a system that recognises each document, reads it with an LLM and checks it. The rules live outside the code, so customers can change them without waiting for a developer.</p>
+        <p class="outcome"><strong>1,000+ documents and 300+ audits a day</strong>, each traceable to the documents behind it.</p>
+        <p class="stack">Python, LLMs, NLP, MongoDB, Grafana</p>
+      </article>
+
+      <article class="card">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L5 14h6l-1 8 8-12h-6z"/></svg>
+        <h3>Why should anyone log in to five portals for a bill?</h3>
+        <p>Two large companies had utility bills scattered across vendor websites, and each used a different ERP.</p>
+        <p>I built scheduled jobs that fetch the bills, read them and deliver them to the right system. For one client, a person approves each bill before it's posted, because some decisions should stay human.</p>
+        <p class="outcome"><strong>5 portals, 2 ERPs</strong> and one tidy report a day.</p>
+        <p class="stack">RPA, web scraping, document processing, SAP, Dynamics 365</p>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section id="curious">
+  <div class="wrap">
+    <div class="head">
+      <h2>What I'm curious about right now</h2>
+      <p>I don't have full answers to these yet. If you do, I'd love to hear them.</p>
+    </div>
+    <div class="skills">
+      <div><h3>Can my pipeline find all 168?</h3><p>I know where every error is hidden, but the pipeline won't. I want to see which ones slip through, and why.</p></div>
+      <div><h3>How should data remember its past?</h3><p>When a vendor changes its details, last year's invoices shouldn't change with it. I'm working out how to keep both versions true.</p></div>
+      <div><h3>When should an AI say "I don't know"?</h3><p>I once asked my contract search for something that wasn't there. It still handed me three results. Search always finds something, so how do you teach it to stop?</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="skills" class="tint">
+  <div class="wrap">
+    <div class="head">
+      <h2>What I reach for, and why</h2>
+      <p>Tools matter less than knowing when to use them. Here's how I think about mine.</p>
+    </div>
+    <h3 class="group">Every day at work</h3>
+    <div class="skills">
+      <div><h4>To get data moving</h4><p><b>Python</b> and <b>SQL</b> are where I start. <b>Apache Camel</b> and <b>ActiveMQ</b> help when data arrives whenever it likes, and a queue stops a busy hour from becoming a bad day.</p></div>
+      <div><h4>To make sense of documents</h4><p><b>OCR</b>, <b>NLP</b> and <b>LLMs</b> turn a page into fields. Then I check those fields, because a confident answer isn't always a correct one.</p></div>
+      <div><h4>To store what doesn't fit a table</h4><p><b>MongoDB</b>, since no two invoices look alike. When the shape is settled, <b>PostgreSQL</b>.</p></div>
+      <div><h4>To reach the systems people use</h4><p><b>REST APIs</b> into <b>Sage</b>, <b>SAP</b>, <b>Dynamics 365</b> and <b>Zoho</b>. Clean data is only useful once it gets there.</p></div>
+      <div><h4>To know when to ask a human</h4><p><b>Camunda</b> and <b>BPMN</b> pass the odd cases to a person, and <b>RPA</b> and <b>web scraping</b> take on the repetitive clicking.</p></div>
+      <div><h4>To sleep at night</h4><p><b>Grafana</b> shows me where every document is. I'd rather spot a problem than be told about it. I also use <b>Power BI</b>, <b>Git</b> and <b>GitHub</b>.</p></div>
+    </div>
+    <h3 class="group">From projects and study</h3>
+    <div class="skills">
+      <div><h4>To handle more data <span>Personal project</span></h4><p><b>PySpark</b>, <b>Spark SQL</b> and <b>Delta Lake</b>, arranged in Bronze, Silver and Gold so that I can always go back to the original.</p></div>
+      <div><h4>To let people just ask <span>Personal project</span></h4><p><b>RAG</b>, <b>ChromaDB</b> and <b>MCP</b>, with <b>pytest</b> and <b>GitHub Actions</b> keeping me honest.</p></div>
+      <div><h4>To find patterns <span>Academic</span></h4><p><b>scikit-learn</b>, <b>TensorFlow / Keras</b> and <b>NLTK</b>, from my master's in data science.</p></div>
+      <div><h4>To explore next <span>Familiar</span></h4><p><b>Databricks</b>. I know the ideas behind it, and I want more hands-on time.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="head">
+      <h2>How I got here</h2>
+      <p>From maths, to data science, to other people's invoices. Since 2023 I've been at SMI Techsolutions (formerly Vinga Software Solutions) in Madurai, where I've been promoted twice.</p>
+    </div>
+    <ol class="timeline">
+      <li>
+        <p class="when">Jul 2026 &ndash; Present</p>
+        <h3>Automation Engineer</h3>
+        <p>I look after client pipelines from the first file to the final report, and mentor the people starting where I started.</p>
+      </li>
+      <li>
+        <p class="when">Jul 2025 &ndash; Jul 2026</p>
+        <h3>Associate Automation Engineer</h3>
+        <p>I took pipelines all the way to production on my own.</p>
+      </li>
+      <li>
+        <p class="when">Jul 2023 &ndash; Jul 2025</p>
+        <h3>Solution Trainee</h3>
+        <p>I built small experiments to see what was possible. One of them, for Sage, became the approach we reused for real clients.</p>
+      </li>
+      <li>
+        <p class="when">2021 &ndash; 2023</p>
+        <h3>M.Sc. Data Science</h3>
+        <p>Bishop Heber College, Tiruchirappalli</p>
+      </li>
+      <li>
+        <p class="when">2018 &ndash; 2021</p>
+        <h3>B.Sc. Mathematics</h3>
+        <p>Bishop Heber College, Tiruchirappalli</p>
+      </li>
+    </ol>
+    <p class="note">Along the way: an NPTEL certification in Big Data Computing, and DataCamp courses in PySpark, AWS data stores and Docker.</p>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="cta">
+      <h2>Got a number nobody quite trusts?</h2>
+      <p>I'd like to hear about it. Whether you're building a data team in India or just want to swap pipeline stories, email is the quickest way to reach me.</p>
+      <p class="actions">
+        <a class="btn btn-white" href="mailto:bharatvenkat05@gmail.com">bharatvenkat05@gmail.com</a>
+        <a class="btn btn-line" href="https://www.linkedin.com/in/bharat-v-650305221" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn btn-line" href="https://github.com/Bharatv05" target="_blank" rel="noopener">GitHub</a>
+      </p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap bar">
+    <p>&copy; 2026 Bharat V</p>
+    <p>Visual style adapted from <a href="https://www.figma.com/community/file/1565981572911960507/data-engineering-landing-page" target="_blank" rel="noopener">Data Engineering Landing Page</a> by umar shaikh, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></p>
+  </div>
+</footer>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="lg" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#ff6900"/><stop offset="1" stop-color="#f0b100"/></linearGradient>
+    <symbol id="logo" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="url(#lg)"/><g stroke="#fff" stroke-width="2" fill="#fff"><path d="M9 10l14 3M9 10l5 13M23 13l-9 10" fill="none"/><circle cx="9" cy="10" r="2.6"/><circle cx="23" cy="13" r="2.6"/><circle cx="14" cy="23" r="2.6"/></g></symbol>
+  </defs>
+</svg>
+<script src="js/main.js"></script>
+</body>
+</html>
